@@ -76,7 +76,7 @@ output "HDMI-A-2" {
 }
 
 layout {
-    gaps 12
+    gaps 16
     background-color "transparent"
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -103,7 +103,7 @@ layout {
     // preset-window-heights { }
 
     // You can change the default width of the new windows.
-    default-column-width { proportion 0.5; }
+    default-column-width { proportion 0.4; }
     // If you leave the brackets empty, the windows themselves will decide their initial width.
     // default-column-width {}
 
@@ -135,9 +135,8 @@ layout {
 
     // You can also add a border. It's similar to the focus ring, but always visible.
     border {
-        // The settings are the same as for the focus ring.
-        // If you enable the border, you probably want to disable the focus ring.
         off
+
         
         width 3
         active-color "#f5c2e7"
@@ -189,8 +188,8 @@ layout {
     struts {
         left 16
         right 20
-        top 32
-        bottom 32
+        top 48
+        bottom 48
     }
 }
 
@@ -352,25 +351,10 @@ animations {
     // slowdown 3.0
 }
 
-// Window rules let you adjust behavior for individual windows.
-// Find more information on the wiki:
-// https://niri-wm.github.io/niri/Configuration:-Window-Rules
-
-// Work around WezTerm's initial configure bug
-// by setting an empty default-column-width.
-window-rule {
-    // This regular expression is intentionally made as specific as possible,
-    // since this is the default config, and we want no false positives.
-    // You can get away with just app-id="wezterm" if you want.
-    match app-id=r"^org\.wezfurlong\.wezterm$"
-    default-column-width {
-    }
-}
-
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule { match app-id=r"^app.zen_browser.zen$" title=r"^Picture-in-Picture$"; open-floating true; min-width 160; min-height 90; max-width 800; max-height 450; }
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 20
     clip-to-geometry true
     opacity 0.99
     background-effect {
@@ -681,7 +665,7 @@ binds {
 
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
-    Mod+Shift+P { power-off-monitors; }
+    Mod+P { power-off-monitors; }
 }
 
 environment
@@ -701,4 +685,10 @@ output "HDMI-A-1" {
 
     transform "normal"
     position x=368 y=189
+}
+
+gestures {
+    hot-corners {
+        top-left
+    }
 }

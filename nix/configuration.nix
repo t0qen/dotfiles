@@ -10,6 +10,7 @@ in
       (import "${home-manager}/nixos")
       <catppuccin/modules/nixos>
     ];
+
   
   home-manager.useUserPackages = true;
   home-manager.useGlobalPkgs = true;
@@ -21,6 +22,7 @@ in
   boot.loader.grub.useOSProber = true;
   boot.loader.grub.fsIdentifier = "provided";
   #boot.loader.grub.theme = "catppuccin";
+  boot.kernelPackages = pkgs.linuxPackages_zen;
  
   catppuccin.grub.enable = true;      
   boot.plymouth.enable = true;        
@@ -32,7 +34,7 @@ in
   programs.nm-applet.enable = true;
   networking.nameservers = [ "192.168.1.31" ];
 
-  nix.settings.experimental-features = [ "nix-command" ];
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   time.timeZone = "Europe/Paris";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -157,6 +159,7 @@ in
      gpu-screen-recorder-gtk
      unzip
      bc
+     cmatrix
   ];
 
   fonts.packages = with pkgs; [
@@ -183,12 +186,13 @@ in
       udiskie
       dex
       xclip
-      (vscode.overrideAttrs (old: {
-    postPatch = builtins.replaceStrings
-      [ "resources/app/node_modules/@vscode/ripgrep/bin/rg" ]
-      [ "resources/app/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg" ]
-      old.postPatch;
-      }))
+#      (vscode.overrideAttrs (old: {
+#    postPatch = builtins.replaceStrings
+#      [ "resources/app/node_modules/@vscode/ripgrep/bin/rg" ]
+#      [ "resources/app/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg" ]
+#      old.postPatch;
+#      }))
+      vscode
       xss-lock
       numlockx
       nitrogen
@@ -238,8 +242,19 @@ in
       yt-dlp
       godot
       (pkgs.callPackage ./nirimod/package.nix { })
-      waybar-mpris
       libcava
+      whatsie
+      wl-screenrec
+      obs-studio
+      (builtins.getFlake "github:MetrolistGroup/Metrolist").packages.${pkgs.stdenv.hostPlatform.system}.default
+      xwayland-satellite
+      tor-browser
+      element-web
+      ncdu
+      picard
+      parabolic
+      matugen
+      nmap
     ];
   };
 
