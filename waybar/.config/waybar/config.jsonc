@@ -15,11 +15,11 @@
 
     "modules-left": ["tray"],
     "modules-center": ["cava", "mpris"],
-    "modules-right": ["clock", "custom/powermenu"],
+    "modules-right": ["bluetooth", "clock", "custom/powermenu"],
  
     "mpris": {
-	"format": "{player_icon} {dynamic}",
-	"format-paused": "{status_icon} <i>{dynamic}</i>",
+	"format": "{player_icon} {title}",
+	"format-paused": "{status_icon} <i>{title}</i>",
 	"player-icons": {
 		"default": "▶",
 		"mpv": "🎵"
@@ -54,7 +54,14 @@
 		"on-click-right": "mode"
 	}
     },
-
+    "bluetooth": {
+      "format-device-preference": [ "MX Keys Mini" ],
+      "format": "",
+      "format-connected": "",
+      "format-connected-battery": "󰥉 {device_battery_percentage}%",
+      "rotate": 90,
+      "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
+    },
     "clock": {
       "interval": 1,
       "rotate": 90,

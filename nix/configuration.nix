@@ -67,7 +67,17 @@ in
     enable = true;
     package = pkgs.kdePackages.sddm;
   };
-
+  
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
+      settings.main = {
+        right = "noop";
+        rightshift = "right";
+       };
+    };
+  };
   catppuccin.sddm = {
     enable = true;
     font = "JetBrainsMono Nerd Font";
@@ -76,7 +86,7 @@ in
     clockEnabled = false;
     userIcon = false;
   };
-
+  
   services.xserver.desktopManager.lxqt.enable = true;
   services.xserver.xkb = {
     layout = "us";
@@ -89,6 +99,7 @@ in
   hardware.bluetooth = {
    enable = true;
    powerOnBoot = true;
+   settings.General.Experimental = true;
   };
   hardware.bluetooth.settings = {
     General = {
@@ -160,6 +171,7 @@ in
      unzip
      bc
      cmatrix
+     udiskie
   ];
 
   fonts.packages = with pkgs; [
@@ -255,6 +267,9 @@ in
       parabolic
       matugen
       nmap
+      platformio
+      serial-studio
+      departure-mono
     ];
   };
 

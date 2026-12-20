@@ -9,6 +9,6 @@ opacity = 0.95
 blur = true
 
 [font]
-normal = { family = "JetBrainsMono Nerd Font", style = "regular" }
-size = 13
+normal = { family = "Departure Mono", style = "regular" }
+size = 12
 

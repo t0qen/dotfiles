@@ -2,7 +2,7 @@
 
 body {
     /* font, change to '' for default discord font */
-    --font: 'JetBrainsMono Nerd Font'; /* change to '' for default discord font */
+    --font: 'Departure Mono'; /* change to '' for default discord font */
     --code-font: 'JetBrainsMono Nerd Font'; /* change to '' for default discord font */
     font-weight: 400 /* normal text font weight. DOES NOT AFFECT BOLD TEXT */;
 

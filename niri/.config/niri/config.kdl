@@ -206,7 +206,7 @@ spawn-sh-at-startup "AyuGram -startintray"
 spawn-sh-at-startup "vesktop --start-minimized" 
 spawn-sh-at-startup "wlsunset -l 47.83 -L -4.20 -t 2500 -T 6500"
 spawn-at-startup "flameshot"
-spawn-sh-at-startup "rwpspread -b swaybg -i ~/dots/wallpaper/wallpaper2.png"
+spawn-sh-at-startup "rwpspread -b swaybg -i ~/dots/wallpaper/wallpaper3.png"
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 
@@ -692,3 +692,5 @@ gestures {
         top-left
     }
 }
+
+spawn-sh-at-startup "udiskie --automount --notify --tray"
