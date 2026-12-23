@@ -696,3 +696,5 @@ gestures {
 spawn-sh-at-startup "udiskie --automount --notify --tray"
 
 window-rule { match app-id=r"^Metrolist$"; default-column-width { fixed 1000; }; open-maximized false; open-fullscreen false; opacity 0.85; background-effect { blur true; }; max-width 1000; }
+
+spawn-at-startup "bongocat"
