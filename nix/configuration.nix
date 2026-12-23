@@ -270,6 +270,13 @@ in
       platformio
       serial-studio
       departure-mono
+      ninvaders
+      bastet
+      moon-buggy
+      hollywood
+      genact
+      wayland-bongocat
+      wayneko
     ];
   };
 

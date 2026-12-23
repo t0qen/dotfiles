@@ -4,7 +4,7 @@ import = [
 ]
 
 [window]
-padding = { x = 10, y = 10 }
+padding = { x = 30, y = 30 }
 opacity = 0.95
 blur = true
 

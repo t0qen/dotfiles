@@ -122,7 +122,7 @@ layout {
     focus-ring {
         off
 
-        width 4
+        width 2
 
         // inactive-color "#313244"
         // active-gradient from="#f5c2e7" to="#f2cdcd" angle=45
@@ -168,7 +168,7 @@ layout {
         // pixels and match the CSS box-shadow properties.
 
         // Softness controls the shadow blur radius.
-        softness 20
+        softness 35
 
         // Spread expands the shadow.
         spread 4
@@ -188,8 +188,8 @@ layout {
     struts {
         left 16
         right 20
-        top 48
-        bottom 48
+        top 60
+        bottom 60
     }
 }
 
@@ -694,3 +694,5 @@ gestures {
 }
 
 spawn-sh-at-startup "udiskie --automount --notify --tray"
+
+window-rule { match app-id=r"^Metrolist$"; default-column-width { fixed 1000; }; open-maximized false; open-fullscreen false; opacity 0.85; background-effect { blur true; }; max-width 1000; }
