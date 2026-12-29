@@ -181,7 +181,7 @@ in
   users.users."dev" = {
     isNormalUser = true;
     description = "dev";
-    extraGroups = [ "adbusers" "networkmanager" "wheel" "dialout" ];
+    extraGroups = [ "input" "adbusers" "networkmanager" "wheel" "dialout" ];
     packages = with pkgs; [
       (polybar.override {
           pulseSupport = true;
@@ -277,6 +277,18 @@ in
       genact
       wayland-bongocat
       wayneko
+      apg
+      atop
+      bat
+      bmon
+      figlet
+      jp2a
+      mplayer
+      pv
+      moreutils
+      mapscii
+      freetube      
+      globe-cli
     ];
   };
 
