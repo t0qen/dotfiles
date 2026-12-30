@@ -1,6 +1,6 @@
 { lib, inputs, config, pkgs, ... }:
 let
-  home-manager = builtins.fetchTarball https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz;
+  home-manager = builtins.fetchTarball https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz;
   unstable = import <nixos-unstable> { };
 in
 {
@@ -23,6 +23,8 @@ in
   boot.loader.grub.fsIdentifier = "provided";
   #boot.loader.grub.theme = "catppuccin";
   boot.kernelPackages = pkgs.linuxPackages_zen;
+  
+  nix.settings.auto-optimise-store = true;
  
   catppuccin.grub.enable = true;      
   boot.plymouth.enable = true;        
@@ -32,7 +34,7 @@ in
   networking.networkmanager.enable = true;
   networking.networkmanager.dns = "none";
   programs.nm-applet.enable = true;
-  networking.nameservers = [ "192.168.1.31" ];
+  networking.nameservers = [ "" ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -187,7 +189,7 @@ in
           pulseSupport = true;
       })
       picom
-      libreoffice-fresh
+      libreoffice
       mousepad
       maim
       ntfy
@@ -207,7 +209,7 @@ in
       vscode
       xss-lock
       numlockx
-      nitrogen
+      # nitrogen
       libnotify
       unstable.joplin-desktop
       nwg-look
@@ -227,7 +229,7 @@ in
       bottom
       baobab
       gimp
-      blender
+      # blender
       feh
       unstable.audacity
       easyeffects
@@ -237,7 +239,7 @@ in
       jellyfin-desktop
       sshfs
       pixelorama
-      slack
+      # slack
       ayugram-desktop
       waybar
       swaybg
@@ -289,6 +291,7 @@ in
       mapscii
       freetube      
       globe-cli
+      unstable.the-powder-toy
     ];
   };
 
@@ -307,7 +310,7 @@ in
       usbutils
       thunar
       firefox
-      steam
+#      steam
       arnis
     ];
   };
